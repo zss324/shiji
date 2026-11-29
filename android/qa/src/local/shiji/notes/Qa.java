@@ -1,0 +1,1 @@
+package local.shiji.notes; public class Qa extends SyncQa { }

@@ -1,0 +1,33 @@
+# Local credentials and private user data
+.env
+.env.*
+!.env.example
+*.enc
+*.pem
+*.key
+*.keystore
+*.jks
+*.db
+*.db-*
+*.sqlite*
+*backup*.json
+*备份*.json
+hosts.yml
+local.properties
+# Generated output and dependencies
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.gradle/
+build/
+dist/
+*.apk
+*.apk.idsig
+*.jar
+*.zip
+*.spec
+*.log
+.DS_Store
+
+ai-wire-qa/

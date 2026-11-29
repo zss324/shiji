@@ -1,0 +1,7 @@
+package local.shiji.notes;
+import android.app.*;import android.os.*;import android.content.*;import android.widget.*;
+public class ReceiveActivity extends Activity {
+ public void onCreate(Bundle b){super.onCreate(b);if(b!=null){finish();return;}LinearLayout l=Ui.column(this);l.setPadding(Ui.dp(this,24),Ui.dp(this,24),Ui.dp(this,24),Ui.dp(this,24));l.addView(Ui.heading(this,"正在收集…",20));l.addView(Ui.text(this,"保存后返回阅读位置",14,Ui.MUTED));setContentView(l);new Thread(()->{try{String text=Imports.incoming(this,getIntent());String source=getIntent().getType()!=null&&getIntent().getType().contains("zip")?"微信/ZIP 导入":Intent.ACTION_PROCESS_TEXT.equals(getIntent().getAction())?"选文记录":"应用分享";runOnUiThread(()->store(text,source));}catch(Exception e){runOnUiThread(()->Ui.fail(this,e.getMessage()));}},"share-import").start();}
+ void store(String text,String source){if(isFinishing()||isDestroyed())return;try{if(Db.get(this).duplicate(text)){new AlertDialog.Builder(this).setTitle("这段内容已经记录过").setMessage("可以返回阅读，也可以再保存一份。").setNegativeButton("返回阅读",(d,w)->finish()).setPositiveButton("再保存一份",(d,w)->commit(text,source)).setOnCancelListener(d->finish()).show();}else commit(text,source);}catch(Exception e){Ui.fail(this,"保存失败，请重试");}}
+ void commit(String text,String source){try{Db.get(this).put(new Note(text,source));Ui.toast(this,"已记录，继续阅读");finish();}catch(Exception e){Ui.fail(this,"保存失败，请重试");}}
+}

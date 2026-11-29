@@ -1,0 +1,9 @@
+package local.shiji.notes;
+import android.content.*;import android.security.keystore.*;import android.util.Base64;import javax.crypto.*;import javax.crypto.spec.GCMParameterSpec;import java.security.*;import org.json.*;
+final class PairStore {
+ static javax.crypto.SecretKey key()throws Exception{KeyStore k=KeyStore.getInstance("AndroidKeyStore");k.load(null);String alias="shiji-sync-pair";if(!k.containsAlias(alias)){KeyGenerator g=KeyGenerator.getInstance("AES","AndroidKeyStore");g.init(new KeyGenParameterSpec.Builder(alias,KeyProperties.PURPOSE_ENCRYPT|KeyProperties.PURPOSE_DECRYPT).setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());g.generateKey();}return (javax.crypto.SecretKey)k.getKey(alias,null);}
+ static void save(Context c,JSONObject obj)throws Exception{Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.ENCRYPT_MODE,key());String v=Base64.encodeToString(cipher.getIV(),Base64.NO_WRAP)+":"+Base64.encodeToString(cipher.doFinal(obj.toString().getBytes("UTF-8")),Base64.NO_WRAP);if(!c.getSharedPreferences("sync",0).edit().putString("pair",v).commit())throw new Exception("配对凭据保存失败");}
+ static JSONObject load(Context c)throws Exception{String v=c.getSharedPreferences("sync",0).getString("pair",null);if(v==null)return null;String[] parts=v.split(":",2);Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.DECRYPT_MODE,key(),new GCMParameterSpec(128,Base64.decode(parts[0],Base64.NO_WRAP)));return new JSONObject(new String(cipher.doFinal(Base64.decode(parts[1],Base64.NO_WRAP)),"UTF-8"));}
+ static void clear(Context c){c.getSharedPreferences("sync",0).edit().remove("pair").apply();}
+ static String device(Context c){android.content.SharedPreferences p=c.getSharedPreferences("sync",0);String id=p.getString("device",null);if(id==null){id=java.util.UUID.randomUUID().toString();p.edit().putString("device",id).commit();}return id;}
+}

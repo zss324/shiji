@@ -1,0 +1,4 @@
+<resources>
+ <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:colorAccent">#89500D</item><item name="android:windowLightStatusBar">true</item><item name="android:statusBarColor">#F6F4EE</item><item name="android:navigationBarColor">#FFFEFA</item><item name="android:windowLightNavigationBar">true</item><item name="android:windowActionModeOverlay">true</item></style>
+ <style name="CaptureTheme" parent="android:style/Theme.Material.Light.Dialog.NoActionBar"><item name="android:colorAccent">#89500D</item><item name="android:windowCloseOnTouchOutside">false</item><item name="android:windowMinWidthMajor">85%</item><item name="android:windowMinWidthMinor">85%</item></style>
+</resources>
